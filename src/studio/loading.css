@@ -1,0 +1,271 @@
+/* All motion lives on whole HTML/SVG layers. Nothing intercepts clicks or focus. */
+desk-loading {
+  --dl-steel: #526f94;
+  --dl-light: #37699d;
+  --dl-orbit: #4778ae;
+  --dl-bloom: #688ab4;
+  --dl-pearl: #f7fcff;
+  --dl-mist: #bed6f1;
+  --dl-sky: #8fb8e7;
+  --dl-chrome: #5488c8;
+  --dl-mid: #34649e;
+  --dl-ink: #183f72;
+  --dl-deep: #102b4f;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  gap: .64em;
+  pointer-events: none;
+  user-select: none;
+  font: inherit;
+  color: inherit;
+}
+desk-loading[hidden] { display: none !important; }
+desk-loading:not(:defined) { visibility: hidden; }
+desk-loading:not([data-shown]):defined:not([kind='boot']):not([kind='mark']) {
+  min-block-size: var(--loading-size, 1.25em);
+}
+desk-loading .dl-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+/* Keep the status region present before its first announcement. */
+desk-loading .dl-label:empty:not([data-reserve]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+desk-loading .dl-label[data-reserve]::before {
+  content: attr(data-reserve);
+  visibility: hidden;
+}
+desk-loading .dl-symbol {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  width: var(--loading-size, 1.25em);
+  aspect-ratio: 1;
+  color: inherit;
+}
+desk-loading .dl-symbol > svg, desk-loading .dl-orbit > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  overflow: visible;
+}
+
+desk-loading[kind='boot'] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  margin: 0;
+  padding: 0 16px min(7vh, 7vw);
+  flex-direction: column;
+  gap: 0;
+  color: var(--ink, #17181c);
+  text-align: center;
+}
+desk-loading[kind='boot'] .dl-symbol {
+  color: var(--dl-steel);
+  overflow: clip;
+  width: min(var(--loading-size, 364px), 90%, 53vh);
+  aspect-ratio: 360 / 192;
+}
+desk-loading .dl-title {
+  font-size: clamp(23px, 1.95vw, 29px);
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -.04em;
+}
+desk-loading[kind='boot'] .dl-label {
+  margin-top: .6em;
+  font-size: 14px;
+  color: var(--dim, #616672);
+}
+desk-loading .dl-orbit {
+  position: absolute;
+  display: block;
+  inline-size: 72.2222%;
+  aspect-ratio: 1;
+  left: 13.8889%;
+  top: 8.3333%;
+  color: var(--dl-orbit);
+  transform: scaleY(.159);
+  transform-origin: 50% 50%;
+}
+desk-loading .dl-symbol .dl-paper { top: -3.2%; transform-origin: 50% 43%; }
+desk-loading .dl-symbol .dl-glint { top: -2.2%; color: var(--dl-bloom); transform-origin: 65% 13%; }
+desk-loading:is([kind='agent'], [kind='collect'], [kind='parse'], [kind='handoff']) .dl-symbol {
+  width: var(--loading-size, 1.86em);
+  color: var(--loading-accent, var(--dl-light));
+}
+desk-loading:is([kind='agent'], [kind='collect'], [kind='parse'], [kind='handoff']):not([data-shown]):defined {
+  min-block-size: var(--loading-size, 1.86em);
+}
+desk-loading[kind='mark'] {
+  display: inline-block;
+  flex: none;
+  width: var(--loading-size, 1.25em);
+  height: var(--loading-size, 1.25em);
+  line-height: 1;
+  color: inherit;
+}
+desk-loading[kind='mark'] .dl-symbol { width: 100%; height: 100%; }
+desk-loading .dl-symbol .dl-star { transform-origin: 27% 22%; }
+desk-loading .dl-symbol .dl-wing { transform-origin: 60% 50%; }
+desk-loading[data-detail] .dl-symbol .dl-star { transform-origin: 21% 16%; }
+/* The halo is painted inside the existing optical footprint. */
+.agent-wait desk-loading[data-detail][kind='agent'][data-shown] .dl-symbol::before {
+  content: '';
+  position: absolute;
+  inset: -40% -110%;
+  background: radial-gradient(closest-side, var(--lav, #ebf2fb), transparent);
+  pointer-events: none;
+}
+desk-loading[data-detail] .dl-symbol .dl-wing {
+  filter: drop-shadow(0 1.2px 1.75px #19355520);
+}
+:root[data-theme='night'] desk-loading {
+  --dl-steel: #a4c6ef;
+  --dl-light: #a6c9f5;
+  --dl-bloom: #d4e6ff;
+  --dl-orbit: #c2e0ff;
+  --dl-pearl: #fff;
+  --dl-mist: #e5f2ff;
+  --dl-sky: #c2ddfc;
+  --dl-chrome: #9ec5ee;
+  --dl-mid: #7599c8;
+  --dl-ink: #415f86;
+  --dl-deep: #253b5b;
+}
+:root[data-theme='paper'] desk-loading {
+  --dl-light: #446960;
+  --dl-bloom: #5b8777;
+  --dl-orbit: #4b7069;
+  --dl-steel: #5f7f79;
+  --dl-pearl: #f8fcf9;
+  --dl-mist: #d4e4db;
+  --dl-sky: #a5ccba;
+  --dl-chrome: #679f8b;
+  --dl-mid: #406e61;
+  --dl-ink: #264d41;
+  --dl-deep: #14332a;
+}
+
+/* Finite visual cues. A longer wait remains explicit in the status text. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) desk-loading[kind='boot']:not([data-rest])[data-shown] > span {
+    animation: dl-appear .24s ease-out both;
+  }
+  desk-loading .dl-paper { animation: dl-air 4.3s ease-in-out 2; }
+  desk-loading .dl-glint { animation: dl-twinkle 3.5s ease-in-out 2; }
+  desk-loading .dl-sweep { animation: dl-rotate 3.35s linear 3; }
+  desk-loading .dl-ring { animation: dl-rotate 1.15s linear 3; }
+  desk-loading .dl-scan { animation: dl-scan 1.98s cubic-bezier(.44,0,.56,1) 2; }
+  desk-loading .dl-inbox { animation: dl-arrive 1.98s cubic-bezier(.29,.13,.15,.95) 2; }
+  desk-loading .dl-signal { animation: dl-pass 1.94s cubic-bezier(.42,.01,.58,1) 2; }
+  desk-loading:is([kind='agent'], [data-working]) .dl-wing {
+    animation: dl-think 2.1s ease-in-out 2;
+  }
+  desk-loading:is([kind='agent'], [data-working]) .dl-star {
+    animation: dl-shine 2.1s ease-in-out 2;
+  }
+  desk-loading[kind='mark'][data-detail]:not([data-working]) .dl-wing {
+    animation: dl-unfold .88s cubic-bezier(.16,.65,.23,1);
+  }
+  desk-loading[kind='mark'][data-detail]:not([data-working]) .dl-star {
+    animation: dl-polish 1.13s cubic-bezier(.27,.13,.27,1);
+  }
+  :is(button, [role='button'], a):is(:hover,:focus-visible) desk-loading[kind='mark']:not([data-working]) .dl-star {
+    animation: dl-shine .82s ease-out both;
+  }
+  :is(button, [role='button'], a):is(:hover,:focus-visible) desk-loading[kind='mark']:not([data-working]) .dl-wing {
+    animation: dl-lift .71s cubic-bezier(.2,.64,.3,1) both;
+  }
+  desk-loading[data-lite] .dl-symbol :is(.dl-paper,.dl-glint,.dl-wing) { animation: none !important; }
+  desk-loading[data-lite] .dl-symbol .dl-wing { filter: none; }
+  desk-loading[data-lite] .dl-symbol svg { animation-iteration-count: 1 !important; }
+  desk-loading[data-quiet] .dl-symbol svg,
+  desk-loading[data-rest] .dl-symbol svg,
+  :root[data-motion='off'] desk-loading .dl-symbol svg {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  desk-loading .dl-symbol,
+  desk-loading .dl-label { color: CanvasText; }
+  desk-loading[kind='boot'] .dl-symbol { forced-color-adjust: none; }
+  desk-loading[data-detail] .dl-symbol .dl-wing { filter: none; }
+  .agent-wait desk-loading[data-detail][kind='agent'] .dl-symbol::before { background: none; }
+}
+@keyframes dl-appear {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes dl-air {
+  0%,100% { transform: translateY(0) rotate(0); }
+  46% { transform: translateY(-3.1%) rotate(-1.6deg); }
+  80% { transform: translateY(-.3%) rotate(.5deg); }
+}
+@keyframes dl-rotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes dl-twinkle {
+  0%,100% { opacity: 1; transform: scale(1); }
+  35% { opacity: .64; transform: scale(.96); }
+  68% { opacity: .33; transform: scale(.89); }
+}
+@keyframes dl-scan {
+  0%,100% { transform: translateY(0); }
+  22% { transform: translateY(-22%); }
+  72% { transform: translateY(20%); }
+}
+@keyframes dl-arrive {
+  0%,100% { opacity: 1; transform: translateY(0); }
+  18% { opacity: 1; transform: translateY(-3%); }
+  47% { opacity: .75; transform: translateY(6%); }
+  61% { opacity: 0; transform: translateY(10%); }
+  65% { opacity: 0; transform: translateY(-9%); }
+  83% { opacity: .85; transform: translateY(-4%); }
+}
+@keyframes dl-pass {
+  0%,100% { opacity: 1; transform: translateX(0); }
+  21% { opacity: .53; transform: translateX(-23%); }
+  50% { opacity: 1; transform: translateX(0); }
+  79% { opacity: .53; transform: translateX(23%); }
+}
+@keyframes dl-unfold {
+  0% { opacity: .22; transform: translate(-5%, 7%) rotate(5deg) scale(.9); }
+  66% { opacity: 1; transform: translate(1.3%, -1.7%) rotate(-1.4deg) scale(1.012); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dl-polish {
+  0%,14% { opacity: 0; transform: rotate(-21deg) scale(.21); }
+  56% { opacity: .98; transform: rotate(7deg) scale(1.13); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dl-shine {
+  0%,100% { opacity: 1; transform: rotate(0) scale(1); }
+  32% { opacity: .54; transform: rotate(-8deg) scale(.71); }
+  65% { opacity: 1; transform: rotate(8deg) scale(1.16); }
+}
+@keyframes dl-think {
+  0%,100% { transform: translate(0,0) rotate(0); }
+  34% { transform: translate(-3%,4%) rotate(2deg); }
+  64% { transform: translate(4%,-4%) rotate(-2deg); }
+}
+@keyframes dl-lift {
+  0%,100% { transform: translate(0,0); }
+  35% { transform: translate(-4%,3%); }
+  62% { transform: translate(4%,-4%); }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="solar">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'; worker-src 'none';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>投递台</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="review.css" />
+    <link rel="stylesheet" href="panels.css" />
+    <link rel="stylesheet" href="settings.css" />
+    <link rel="stylesheet" href="reply.css" />
+    <link rel="stylesheet" href="insight.css" />
+    <link rel="stylesheet" href="writing.css" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="stylesheet" href="clarity.css" />
+    <link rel="stylesheet" href="workday.css" type="text/css" />
+    <link rel="stylesheet" href="loading.css" />
+    <link rel="stylesheet" href="assistant.css" />
+    <link rel="stylesheet" href="launch.css" />
+    <link rel="stylesheet" href="wxwatch.css" />
+    <script type="module" src="loading.js"></script>
+    <script type="module" src="desk.js"></script>
+  </head>
+  <body>
+    <header id="global"></header>
+    <main id="page" tabindex="-1">
+      <desk-loading kind="boot" label="正在打开本机记录">投递台</desk-loading>
+    </main>
+    <div id="layers"></div>
+    <div id="notices" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
